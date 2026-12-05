@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PioneerDesk — Pi help desk for Pioneers</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>PioneerDesk</h1>
+    <p class="tagline">Answers about Pi, from Pi's own docs. Nothing invented.</p>
+  </header>
+
+  <section class="signin" aria-labelledby="signin-heading">
+    <h2 id="signin-heading">Sign in with Pi</h2>
+    <p class="hint">Sign in to show your Pi username here. Asking questions and
+    checking messages works without signing in.</p>
+    <p id="signin-status" class="signin-status" aria-live="polite">Not signed in.</p>
+    <button type="button" id="signin-button">Sign in with Pi</button>
+    <p id="signin-note" class="signin-note" hidden></p>
+  </section>
+
+  <p class="warning"><strong>Never share your 24-word passphrase with anyone.</strong>
+  PioneerDesk will never ask for it. The real Pi team will never ask for it either.
+  Anyone who asks is trying to steal your Pi.</p>
+
+  <section aria-labelledby="ask-heading">
+    <h2 id="ask-heading">Ask about Pi</h2>
+    <p class="hint">KYC, migration, wallet, lockups, mining, Pi Browser. Ask in any
+    language. If the answer is not in the official docs, PioneerDesk says so.</p>
+    <p class="chips-label">Try one:</p>
+    <div class="chips">
+      <button type="button" class="chip" data-question="How do I complete KYC?">How do I complete KYC?</button>
+      <button type="button" class="chip" data-question="Báwo ni mo ṣe le parí KYC?">Báwo ni mo ṣe le parí KYC? (Yoruba)</button>
+      <button type="button" class="chip" data-question="How I fit complete my KYC?">How I fit complete my KYC? (Pidgin)</button>
+      <button type="button" class="chip" data-question="What happens if I lose my passphrase?">What happens if I lose my passphrase?</button>
+    </div>
+    <form id="ask-form">
+      <label for="question">Your question</label>
+      <textarea id="question" rows="3" maxlength="2000" required
+        placeholder="How do I complete KYC?"></textarea>
+      <button type="submit">Ask</button>
+    </form>
+    <div id="ask-result" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section aria-labelledby="check-heading">
+    <h2 id="check-heading">Check a message</h2>
+    <p class="hint">Paste a message, offer or link that claims to be from the Pi team
+    and get a verdict with the reasons, in plain language.</p>
+    <form id="check-form">
+      <label for="message">The message</label>
+      <textarea id="message" rows="4" maxlength="4000" required
+        placeholder="Paste the message here"></textarea>
+      <button type="submit">Check it</button>
+    </form>
+    <div id="check-result" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <footer>
+    <p>Answers come only from <a href="https://minepi.com/">minepi.com</a>,
+    the <a href="https://minepi.com/white-paper/">Pi white paper</a>,
+    <a href="https://support.help.minepi.com/">Pi support</a> and
+    <a href="https://developers.minepi.com/">Pi developers</a>.
+    Pi sign-in uses the Pi SDK (Sandbox). Pi payments are not connected yet.
+    <a href="/privacy">Privacy policy</a>.</p>
+  </footer>
+</main>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

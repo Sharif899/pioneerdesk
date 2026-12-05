@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — PioneerDesk</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="policy">
+  <header>
+    <h1>PioneerDesk privacy policy</h1>
+    <p class="tagline">Effective 5 December 2026. Written in plain language.</p>
+  </header>
+
+  <p>PioneerDesk is a help desk for Pi Network users ("Pioneers"),
+  built for the Pi Next hackathon by Sherif Olabode. It answers
+  questions about Pi from Pi's official docs and checks messages
+  that claim to be from the Pi team. This page says exactly what
+  PioneerDesk collects, what it never collects, and where your words
+  go when you use it.</p>
+
+  <section aria-labelledby="collect-heading">
+    <h2 id="collect-heading">What PioneerDesk collects</h2>
+    <ul>
+      <li><strong>Your Pi username, only if you sign in.</strong>
+      Signing in uses Pi Authentication (the Pi SDK). When you sign
+      in, PioneerDesk sends the access token to the Pi Platform API
+      to confirm who you are, and shows your Pi username on the
+      page. Your username is kept only in the page while it is open.
+      It is not stored on the server and it is cleared when you sign
+      out or close the page.</li>
+      <li><strong>The questions you ask and the messages you check.</strong>
+      To answer a question, the server sends your question and the
+      relevant official-doc entries to Google's Gemini API, which
+      composes the answer. To check a message, the server scores it
+      on this server only. Your questions and checked messages are
+      not stored: there is no account, no history page, and no
+      database of what you typed.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="never-heading">
+    <h2 id="never-heading">What PioneerDesk NEVER collects</h2>
+    <ul>
+      <li>Your 24-word wallet passphrase or seed phrase. PioneerDesk
+      will never ask for it. If you paste one by mistake, it is
+      never echoed back, never stored, and never sent anywhere.</li>
+      <li>Your wallet address, wallet balance, or any payment data.
+      PioneerDesk takes no payments yet.</li>
+      <li>Your email address, phone number, or real name. Pi sign-in
+      is the only sign-in; there is no email or password login.</li>
+      <li>Your location, contacts, or device information.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="third-heading">
+    <h2 id="third-heading">Where your words go</h2>
+    <ul>
+      <li><strong>Pi Platform API (api.minepi.com):</strong> your
+      sign-in access token, only to confirm your Pi username. The
+      token is never stored or logged.</li>
+      <li><strong>Google Gemini API:</strong> your question and the
+      official-doc entries behind the answer, only to compose the
+      answer. Google's own terms apply to that call.</li>
+      <li>Nothing else. PioneerDesk shows no adverts, uses no
+      trackers, and sells no data. There is nothing to sell: nothing
+      about you is stored.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="rights-heading">
+    <h2 id="rights-heading">Your choices</h2>
+    <ul>
+      <li>You can ask questions and check messages without signing
+      in at all.</li>
+      <li>Signing out clears your Pi username from the page at once.</li>
+      <li>Because nothing about you is stored, there is no stored
+      data to ask for or delete. If you signed in, closing the page
+      ends the session.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="changes-heading">
+    <h2 id="changes-heading">Changes</h2>
+    <p>If this policy changes, the date at the top changes with it.
+    The current version always lives on this page.</p>
+  </section>
+
+  <footer>
+    <p><a href="/">Back to PioneerDesk</a></p>
+  </footer>
+</main>
+</body>
+</html>
