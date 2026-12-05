@@ -102,6 +102,22 @@ def test_privacy_page() -> None:
     assert "Pi Platform API" in reply.text
     assert 'href="/"' in reply.text
     assert "content-security-policy" in reply.headers
+
+
+def test_terms_page() -> None:
+    reply = client.get("/terms")
+    assert reply.status_code == 200
+    assert "terms of service" in reply.text
+    assert "Your responsibilities" in reply.text
+    assert "passphrase" in reply.text
+    assert "never asks for your passphrase" in reply.text
+    assert 'href="/"' in reply.text
+    assert "content-security-policy" in reply.headers
+    assert reply.headers["x-content-type-options"] == "nosniff"
+    assert (
+        reply.headers["referrer-policy"]
+        == "strict-origin-when-cross-origin"
+    )
     assert "x-frame-options" not in reply.headers
 
 

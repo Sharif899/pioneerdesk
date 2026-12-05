@@ -151,6 +151,12 @@ async def privacy() -> HTMLResponse:
     return HTMLResponse((_STATIC_DIR / "privacy.html").read_text(encoding="utf-8"))
 
 
+@app.get("/terms", response_class=HTMLResponse)
+async def terms() -> HTMLResponse:
+    """The terms of service page."""
+    return HTMLResponse((_STATIC_DIR / "terms.html").read_text(encoding="utf-8"))
+
+
 @app.get("/validation-key.txt", response_class=PlainTextResponse)
 async def validation_key() -> PlainTextResponse:
     """Serve the Pi domain-ownership validation key verbatim.
