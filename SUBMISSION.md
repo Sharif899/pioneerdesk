@@ -28,7 +28,7 @@ Console: https://developers.minepi.com/my-apps/6b1380dce3a4c3a5ba5f094c
 | 11 | Preview images | To do | Screenshots of the app in Pi Browser/Sandbox: home, a cited answer, a scam verdict, the signed-in state. No phone-frame mockups, real screens only. |
 | 12 | Tunnel so the Sandbox can load the app | Blocked | No tunnel works on this VM (see below). Needs a machine with open internet, or a public deploy first. |
 | 13 | Development URL in the console | To do | User's step, after 12. Must be the tunnel URL, never a public host. |
-| 14 | Logo (1024x1024 PNG/JPG) | To do | Needs a human/design. Must follow the Pi trademark guidelines. |
+| 14 | Logo (1024x1024 PNG/JPG) | Done | Compass mark in deep teal with coral pivot, trademark-safe (no Pi logo, no Pi purple/gold). File logo-1024.png, also the app favicon at app/static/logo.png. App recolored to the same teal (#0F766E) to stay clear of Pi brand colours. PNGs uploaded to GitHub via web UI 5 Dec 2026. |
 | 15 | App wallet + PI_NETWORK_API_KEY | To do | User's step in the console. Needed only for Pi Payments, which v1 does not take. |
 | 16 | Public HTTPS URL + validation-key.txt | To do | Needs a deploy (Render free or HF Spaces, as with evalforgeservice). The domain must not start with "pi". |
 | 17 | Production app + Mainnet listing | To do | Only after Staging tests pass. Listing needs the developer to have passed Pi KYC — open question, see below. |
@@ -77,15 +77,16 @@ against the public URL instead of the Sandbox.
 
 ## English description (submission text)
 
-> PioneerDesk is a Pi-native help desk for Pioneers. Ask any
-> question about Pi — KYC, migration, wallet, lockups, mining —
-> and get a grounded answer from Pi's official docs, with the
-> source cited, in your own language: English, Yoruba, Nigerian
-> Pidgin, or any language you ask in. Paste a message that claims
-> to be from the Pi team and get a clear verdict — likely real,
-> suspicious, or likely scam — with the reasons in plain words.
-> PioneerDesk never asks for your passphrase and never will.
-> Sign in with Pi, ask, and know before you tap.
+> PioneerDesk is the help desk every Pioneer wishes they had. Ask
+> anything about Pi — KYC, migration, wallet, lockups, mining —
+> and get a clear answer taken only from Pi's official docs, with
+> the source cited so you can check it yourself. Ask in your own
+> language: English, Yoruba, Nigerian Pidgin, or any language you
+> speak. Paste a message that claims to be from the Pi team and
+> get a plain verdict — likely real, suspicious, or likely scam —
+> with the reasons in plain words. PioneerDesk never asks for your
+> passphrase and never will. Sign in with Pi, ask, and know before
+> you tap.
 
 ## Demo video: script (2 minutes 55 seconds)
 
