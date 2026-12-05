@@ -17,10 +17,11 @@ Run:  uvicorn app.main:app --host 127.0.0.1 --port 8000
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -77,15 +78,87 @@ CSP = (
 )
 
 
-@app.middleware("http")
-async def sandbox_headers(request: Request, call_next):  # type: ignore[no-untyped-def]
-    response = await call_next(request)
-    response.headers["Content-Security-Policy"] = CSP
-    # X-Frame-Options must NOT be sent: it would block the Pi Sandbox
-    # iframe. Strip it if any layer added one.
-    if "X-Frame-Options" in response.headers:
-        del response.headers["X-Frame-Options"]
-    return response
+def _clean_path(path: str) -> str:
+    """Strip Vercel's rewrite prefix from a scope path.
+
+    Vercel invokes the function with the rewritten path (the rewrite
+    destination /api/index, or that plus the original path), not the
+    browser's original path. Without this the router 404s every
+    route, so the prefix is stripped here, inside the app itself,
+    where it runs no matter how the function entrypoint is invoked.
+    """
+    for prefix in ("/api/index.py", "/api/index", "/api"):
+        if path == prefix:
+            return "/"
+        if path.startswith(prefix + "/"):
+            return path[len(prefix):]
+    return path
+
+
+class _SandboxMiddleware:
+    """Clean Vercel's rewritten path, then apply Sandbox headers.
+
+    A temporary diagnostic returns the raw scope the function
+    received, so the routing can be verified live; it is removed
+    once the deploy is confirmed working. It fires on the /_echo
+    path or on any request whose query string contains echo=1.
+    """
+
+    def __init__(self, wrapped_app):  # type: ignore[no-untyped-def]
+        self.wrapped_app = wrapped_app
+
+    async def __call__(self, scope, receive, send):  # type: ignore[no-untyped-def]
+        if scope["type"] == "http":
+            raw_path = scope.get("path", "/")
+            raw_root = scope.get("root_path", "")
+            query = scope.get("query_string", b"").decode("utf-8", "replace")
+            scope["path"] = _clean_path(raw_path)
+            scope["root_path"] = ""
+            if scope["path"] == "/_echo" or "echo=1" in query:
+                headers = {
+                    name.decode("latin-1"): value.decode("latin-1")
+                    for name, value in scope.get("headers", [])
+                }
+                body = json.dumps(
+                    {
+                        "raw_path": raw_path,
+                        "raw_root_path": raw_root,
+                        "cleaned_path": scope["path"],
+                        "method": scope.get("method"),
+                        "query_string": query,
+                        "headers": headers,
+                    }
+                ).encode("utf-8")
+                await send(
+                    {
+                        "type": "http.response.start",
+                        "status": 200,
+                        "headers": [
+                            (b"content-type", b"application/json"),
+                            (b"content-security-policy", CSP.encode("latin-1")),
+                        ],
+                    }
+                )
+                await send({"type": "http.response.body", "body": body})
+                return
+
+        async def send_with_csp(message):  # type: ignore[no-untyped-def]
+            if message["type"] == "http.response.start":
+                kept = [
+                    (name, value)
+                    for name, value in message.get("headers", [])
+                    if name.lower() != b"x-frame-options"
+                ]
+                kept.append(
+                    (b"content-security-policy", CSP.encode("latin-1"))
+                )
+                message["headers"] = kept
+            await send(message)
+
+        await self.wrapped_app(scope, receive, send_with_csp)
+
+
+app.add_middleware(_SandboxMiddleware)
 
 
 _STATIC_DIR = Path(__file__).resolve().parent / "static"
