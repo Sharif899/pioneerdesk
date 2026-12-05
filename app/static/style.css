@@ -64,13 +64,13 @@ textarea {
 }
 
 textarea:focus {
-  outline: 2px solid #5B4B8A;
+  outline: 2px solid #0F766E;
   outline-offset: 1px;
 }
 
 button {
   margin-top: 12px;
-  background: #5B4B8A;
+  background: #0F766E;
   color: #FFFFFF;
   border: none;
   border-radius: 8px;
@@ -96,7 +96,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
   color: #5a5a5a;
 }
 
-.result .meta a { color: #5B4B8A; }
+.result .meta a { color: #0F766E; }
 
 .badge {
   display: inline-block;
@@ -127,13 +127,13 @@ footer {
   color: #5a5a5a;
 }
 
-footer a { color: #5B4B8A; }
+footer a { color: #0F766E; }
 
 /* Visible focus for keyboard users, on every interactive element. */
 button:focus-visible,
 a:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #5B4B8A;
+  outline: 3px solid #0F766E;
   outline-offset: 2px;
 }
 
@@ -174,7 +174,7 @@ textarea:focus-visible {
   padding: 6px 12px;
 }
 
-.chip:hover { border-color: #5B4B8A; }
+.chip:hover { border-color: #0F766E; }
 
 /* Privacy policy page. */
 .policy h2 { margin-top: 20px; }
