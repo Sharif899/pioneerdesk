@@ -21,7 +21,7 @@ import logging
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from .config import settings
@@ -139,6 +139,21 @@ async def index() -> HTMLResponse:
 async def privacy() -> HTMLResponse:
     """The privacy policy page."""
     return HTMLResponse((_STATIC_DIR / "privacy.html").read_text(encoding="utf-8"))
+
+
+@app.get("/validation-key.txt", response_class=PlainTextResponse)
+async def validation_key() -> PlainTextResponse:
+    """Serve the Pi domain-ownership validation key verbatim.
+
+    The Pi Developer Web Console issues one key per app; Pi checks
+    it at this exact path to verify the app owns its domain. The
+    key comes from the PI_VALIDATION_KEY env var, never from a file
+    or git. Without a key set, this is a plain 404.
+    """
+    key = settings.pi_validation_key
+    if not key:
+        return PlainTextResponse("not found", status_code=404)
+    return PlainTextResponse(key)
 
 
 @app.get("/health")

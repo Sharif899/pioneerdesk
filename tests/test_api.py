@@ -166,6 +166,22 @@ def _assert_sandbox_headers(path: str, reply) -> None:
     )
 
 
+def test_validation_key_without_a_key_is_404(monkeypatch) -> None:
+    monkeypatch.setattr("app.main.settings.pi_validation_key", None)
+    reply = client.get("/validation-key.txt")
+    assert reply.status_code == 404
+
+
+def test_validation_key_serves_the_key_verbatim(monkeypatch) -> None:
+    monkeypatch.setattr(
+        "app.main.settings.pi_validation_key", "test-validation-key-123"
+    )
+    reply = client.get("/validation-key.txt")
+    assert reply.status_code == 200
+    assert reply.text == "test-validation-key-123"
+    assert reply.headers["content-type"].startswith("text/plain")
+
+
 def test_csp_constant_matches_the_required_values() -> None:
     assert "frame-ancestors 'self' https://*.pinet.com https://*.minepi.com" in CSP
     assert "connect-src 'self' https://socialchain.app" in CSP

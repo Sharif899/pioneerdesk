@@ -50,6 +50,14 @@ class Settings:
         # the Gemini API. When unset, the judge uses the Secure Vault
         # surrogate (local dev path). Never commit a real key.
         self.gemini_api_key: str | None = os.environ.get("GEMINI_API_KEY") or None
+        # Pi domain ownership. The Pi Developer Web Console issues one
+        # validation key per app; the app serves it verbatim at
+        # /validation-key.txt so Pi can verify the domain. The key
+        # lives in the server's secret manager (Vercel env var), never
+        # in a file or in git. When unset, the route answers 404.
+        self.pi_validation_key: str | None = (
+            os.environ.get("PI_VALIDATION_KEY") or None
+        )
         self.gemini_model: str = os.environ.get(
             "GEMINI_MODEL", "gemini-3.5-flash-lite"
         )
