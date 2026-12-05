@@ -17,7 +17,6 @@ Run:  uvicorn app.main:app --host 127.0.0.1 --port 8000
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
 from pathlib import Path
 
@@ -96,13 +95,7 @@ def _clean_path(path: str) -> str:
 
 
 class _SandboxMiddleware:
-    """Clean Vercel's rewritten path, then apply Sandbox headers.
-
-    A temporary diagnostic returns the raw scope the function
-    received, so the routing can be verified live; it is removed
-    once the deploy is confirmed working. It fires on the /_echo
-    path or on any request whose query string contains echo=1.
-    """
+    """Clean Vercel's rewritten path, then apply Sandbox headers."""
 
     def __init__(self, wrapped_app):  # type: ignore[no-untyped-def]
         self.wrapped_app = wrapped_app
@@ -110,37 +103,8 @@ class _SandboxMiddleware:
     async def __call__(self, scope, receive, send):  # type: ignore[no-untyped-def]
         if scope["type"] == "http":
             raw_path = scope.get("path", "/")
-            raw_root = scope.get("root_path", "")
-            query = scope.get("query_string", b"").decode("utf-8", "replace")
             scope["path"] = _clean_path(raw_path)
             scope["root_path"] = ""
-            if scope["path"] == "/_echo" or "echo=1" in query:
-                headers = {
-                    name.decode("latin-1"): value.decode("latin-1")
-                    for name, value in scope.get("headers", [])
-                }
-                body = json.dumps(
-                    {
-                        "raw_path": raw_path,
-                        "raw_root_path": raw_root,
-                        "cleaned_path": scope["path"],
-                        "method": scope.get("method"),
-                        "query_string": query,
-                        "headers": headers,
-                    }
-                ).encode("utf-8")
-                await send(
-                    {
-                        "type": "http.response.start",
-                        "status": 200,
-                        "headers": [
-                            (b"content-type", b"application/json"),
-                            (b"content-security-policy", CSP.encode("latin-1")),
-                        ],
-                    }
-                )
-                await send({"type": "http.response.body", "body": body})
-                return
 
         async def send_with_csp(message):  # type: ignore[no-untyped-def]
             if message["type"] == "http.response.start":
