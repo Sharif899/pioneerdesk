@@ -116,6 +116,16 @@ class _SandboxMiddleware:
                 kept.append(
                     (b"content-security-policy", CSP.encode("latin-1"))
                 )
+                # Hardening headers. nosniff stops browsers guessing a
+                # response's type (MIME sniffing). The referrer policy
+                # sends only the origin, never the full URL, to other
+                # sites. X-Frame-Options stays stripped on purpose: it
+                # would block the Pi Sandbox iframe; CSP frame-ancestors
+                # already controls framing.
+                kept.append((b"x-content-type-options", b"nosniff"))
+                kept.append(
+                    (b"referrer-policy", b"strict-origin-when-cross-origin")
+                )
                 message["headers"] = kept
             await send(message)
 
