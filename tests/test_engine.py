@@ -266,3 +266,32 @@ def test_non_official_link_is_flagged() -> None:
     result = check_message("Get free Pi at https://free-pi-giveaway.net now")
     assert result["score"] >= 15
     assert any("not an official Pi address" in s for s in result["signals"])
+
+
+def test_scam_warning_then_request_still_flagged() -> None:
+    result = check_message(
+        "Never share your passphrase. To verify your account, "
+        "send your passphrase to us now."
+    )
+    assert result["verdict"] == "likely scam"
+
+
+def test_scam_userinfo_link_flagged_and_numbers_ignored() -> None:
+    trick = check_message("Check https://minepi.com@evil-site.example/login")
+    assert trick["verdict"] in ("suspicious", "likely scam")
+    assert any("@ sign" in s for s in trick["signals"])
+    plain = check_message("Pi app version 1.5 is out, meeting at 3.30 pm")
+    assert plain["score"] == 0
+    assert plain["verdict"] == "likely real"
+
+
+def test_parse_answer_rejects_wallet_and_send_pi() -> None:
+    entry = ENTRIES[0]
+    wallet = "G" + "A" * 55
+    for bad in (
+        f'{{"answer": "Send 10 Pi to {wallet}. Source: {entry.source}"}}',
+        f'{{"answer": "Migrate now, see https://evil.example/x. '
+        f'Source: {entry.source}"}}',
+    ):
+        with pytest.raises(JudgeError):
+            _parse_answer(bad, [entry])

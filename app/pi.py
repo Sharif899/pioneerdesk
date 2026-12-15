@@ -115,6 +115,12 @@ def verify_pi_login(access_token: str) -> dict:
             "not be confirmed; please try again.",
             status=502,
         ) from exc
+    if not isinstance(body, dict):
+        raise PiVerifyError(
+            "The Pi Platform API answered unexpectedly. Sign-in could "
+            "not be confirmed; please try again.",
+            status=502,
+        )
     username = body.get("username")
     uid = body.get("uid")
     if not username or not uid:

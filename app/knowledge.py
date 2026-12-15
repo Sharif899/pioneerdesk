@@ -30,7 +30,7 @@ STOPWORDS = frozenset(
     did can could will would should i me my you your he she it its we
     they them this that what how when where why which who whom whose
     please tell me about give show explain know want need help get got
-    has have had am are isn t don doesn didn won won t
+    has have had am are isn t don doesn didn won won t pi
     """.split()
 )
 
@@ -115,7 +115,7 @@ def score_entry(entry: Entry, question_tokens: list[str]) -> int:
     score = 0
     for keyword in entry.keywords:
         # Multi-word keywords match when every word is present.
-        parts = keyword.split()
+        parts = [part for part in keyword.split() if part not in STOPWORDS]
         if parts and all(part in tokens for part in parts):
             score += 3
     title_tokens = set(tokenise(entry.title))

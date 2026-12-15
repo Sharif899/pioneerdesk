@@ -259,6 +259,19 @@ def _parse_answer(text: str, entries: list[Entry]) -> str:
         raise JudgeError(
             "Judge reply cited no source from the entries; discarding it"
         )
+    # A cited reply can still be injected or invented. Help desk
+    # answers never contain a wallet address, never tell the user to
+    # send Pi, and never link anywhere except the cited entries.
+    if re.search(r"\bG[A-Z0-9]{55}\b", answer):
+        raise JudgeError("Judge reply contained a wallet address; discarding it")
+    if re.search(r"\b(send|transfer|pay)\b[^.]{0,40}\bpi\b", answer, re.I):
+        raise JudgeError("Judge reply told the user to send Pi; discarding it")
+    for url in re.findall(r"https?://[^\s)\]\"']+", answer):
+        if not any(url.rstrip(".,") == entry.source.rstrip(".,")
+                   or url.startswith(entry.source) for entry in entries):
+            raise JudgeError(
+                "Judge reply linked outside the entries; discarding it"
+            )
     return answer
 
 
@@ -330,12 +343,7 @@ def _extractive_answer(entries: list[Entry]) -> str:
     """The offline answer: the top entry's own words, plus sources."""
     top = entries[0]
     answer = top.first_sentences(3)
-    seen: list[str] = []
-    for entry in entries:
-        if entry.source not in seen:
-            seen.append(entry.source)
-    sources = "\n".join(f"Source: {source}" for source in seen)
-    return f"{answer}\n\n{sources}"
+    return f"{answer}\n\nSource: {top.source}"
 
 
 def _unique_sources(entries: list[Entry]) -> list[str]:
@@ -405,7 +413,7 @@ async def answer(question: str, use_judge: bool = True) -> dict:
     if not use_judge:
         return {
             "answer": _extractive_answer(entries),
-            "sources": _unique_sources(entries),
+            "sources": [entries[0].source],
             "grounded": True,
             "method": "extractive",
             "language": language,
@@ -424,7 +432,7 @@ async def answer(question: str, use_judge: bool = True) -> dict:
         }
     return {
         "answer": judged,
-        "sources": _unique_sources(entries),
+        "sources": [s for s in _unique_sources(entries) if s in judged],
         "grounded": True,
         "method": "judge",
         "language": language,
@@ -442,8 +450,13 @@ CAVEAT = (
     "passphrase with anyone."
 )
 
+# A real host ends in a letter TLD, so "version 1.5" and "3.30 pm"
+# are not links. The optional userinfo group catches the
+# https://minepi.com@evil.example trick, where the real host is the
+# part after the @.
 _URL_RE = re.compile(
-    r"(?:https?://)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:/[^\s)\"']*)?",
+    r"(?:(?P<scheme>https?://)(?:[^/\s@]+@)?|(?:www\.))?"
+    r"[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:/[^\s)\"']*)?",
     re.IGNORECASE,
 )
 
@@ -474,14 +487,22 @@ def _link_signals(text: str) -> tuple[int, list[str]]:
     seen: set[str] = set()
     for match in _URL_RE.finditer(text):
         raw = match.group(0)
-        host = raw.split("://", 1)[-1].split("/", 1)[0].lower()
+        authority = raw.split("://", 1)[-1].split("/", 1)[0]
+        host = authority.rsplit("@", 1)[-1].lower()
         host = host[4:] if host.startswith("www.") else host
         if host in seen:
             continue
         seen.add(host)
-        if _is_official_domain(host):
+        if "@" in authority:
+            points += 25
+            reasons.append(
+                f"The link {raw} hides its real address after an @ sign. "
+                "The part before the @ is decoration; the site you "
+                f"would reach is {host}."
+            )
+        elif _is_official_domain(host):
             continue
-        if _is_lookalike_domain(host):
+        elif _is_lookalike_domain(host):
             points += 25
             reasons.append(
                 f"The link {raw} looks like an official Pi address but "
@@ -505,17 +526,30 @@ def _signal_checks(text: str) -> list[tuple[int, str]]:
     def has(*patterns: str) -> bool:
         return any(re.search(p, lowered) for p in patterns)
 
-    # A message that WARNS about passphrases ("never share your
-    # passphrase") is a safety notice, not a request. Skip the
-    # passphrase signal for it.
-    _warns_about_passphrase = bool(
-        re.search(r"\b(never|don't|do not)\b[^.]{0,30}\b(share|send|give|reveal)\b", lowered)
-        and "passphrase" in lowered
-    )
+    # A warning ("never share your passphrase") is a safety notice,
+    # not a request, but only within its own sentence. A scammer can
+    # open with the warning and then ask in the next sentence, so the
+    # signal is checked sentence by sentence.
+    def _passphrase_requested() -> bool:
+        for sentence in re.split(r"[.!?\n]+", lowered):
+            if not re.search(
+                r"passphrase|seed phrase|private key|24[- ]word", sentence
+            ):
+                continue
+            if re.search(
+                r"\b(never|don't|do not)\b[^.]{0,30}"
+                r"\b(share|send|give|reveal)\b",
+                sentence,
+            ):
+                continue
+            if re.search(
+                r"send|share|give|enter|provide|type|paste|verify|confirm",
+                sentence,
+            ):
+                return True
+        return False
 
-    if not _warns_about_passphrase and has(
-        r"passphrase|seed phrase|private key|24[- ]word"
-    ) and has(r"send|share|give|enter|provide|type|paste|verify|confirm"):
+    if _passphrase_requested():
         hits.append((
             50,
             "It asks for your wallet passphrase or seed phrase. The "

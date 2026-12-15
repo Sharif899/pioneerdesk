@@ -140,7 +140,7 @@ pioneerdesk/
     pi.py         Pi Auth (SDK + /v2/me verification), Payments stub
     static/       index.html, privacy.html, style.css, app.js (light theme)
   docs/           12 knowledge base entries, each with a source URL
-  tests/          61 tests (knowledge, engine, API, Pi integration)
+  tests/          67 tests (knowledge, engine, API, Pi integration)
   SUBMISSION.md   every Pi Next submission item and its state
 ```
 
@@ -183,7 +183,7 @@ including error responses; the test suite checks every endpoint.
 .venv/bin/python -m pytest tests/ -q
 ```
 
-61 tests, all passing. They cover retrieval (a question returns the
+67 tests, all passing. They cover retrieval (a question returns the
 right cited entry), refusal (an unanswerable question gets "I don't
 know", never invented), passphrase safety (an offered passphrase is
 never echoed, on any endpoint; a lost one is answered as
