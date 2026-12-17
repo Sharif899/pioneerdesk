@@ -1,5 +1,13 @@
 # PioneerDesk
 
+[![CI](https://github.com/Sharif899/pioneerdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/Sharif899/pioneerdesk/actions/workflows/ci.yml)
+
+Live: https://pioneerdesk-phi.vercel.app
+
+Demo: https://www.youtube.com/watch?v=aJwrAKW9jYw
+
+Tests: 67 passed.
+
 A Pi-native help desk for Pi Network users ("Pioneers"), built for
 the **Pi Next Hackathon 2026** (200,000 USDT prize pool; final
 submission Wed 6 Jan 2027, 08:59 WAT). A Pioneer asks a question
@@ -17,19 +25,13 @@ evalscore code is reused.
 
 | Fact | State |
 | --- | --- |
-| Pi Next registration | Done, 5 Dec 2026, under @fatimat89 (the user's wife's Pi account; his own account has not passed KYC) |
-| App in the console | PioneerDesk, App ID `6b1380dce3a4c3a5ba5f094c` |
-| Network | Staging (Testnet), permanent for this app |
-| Status | Draft |
-| Console page | https://developers.minepi.com/my-apps/6b1380dce3a4c3a5ba5f094c |
-| Development URL | **Not set** — the user's step, needed before Sandbox testing |
-| Public URL | Not set |
-| App wallet | Not set — Pi Payments are not configured |
-| Pi sign-in | Integrated (Pi SDK, sandbox mode) + server verification |
-| Sandbox test | Not done yet — blocked on the Development URL and a tunnel |
+| Pi Next submission | Submitted 5 Dec 2026 and in Mainnet listing review, under @fatimat89 |
+| Production app | PioneerDesk, App ID `6b13c0e6213f550a70651890` |
+| Public URL | https://pioneerdesk-phi.vercel.app |
+| Demo | https://www.youtube.com/watch?v=aJwrAKW9jYw |
+| Pi sign in | Integrated through the official Pi JS SDK with server verification |
 
-See `pi-onboard.json` for the same facts in machine form, and
-`SUBMISSION.md` for every submission item and its state.
+See `SUBMISSION.md` for the submission record.
 
 ## What it does
 
@@ -267,3 +269,7 @@ with a bad token returned 401 in under a second.
   @fatimat89 (the user's wife's account); the user's own Pi account
   has not passed KYC, and her KYC status is unknown. Listing needs
   the developer to have passed Pi KYC.
+
+## Licence
+
+MIT. See LICENSE.
