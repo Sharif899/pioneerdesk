@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#042f2e"/><stop offset=".55" stop-color="#0f766e"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+<radialGradient id="r" cx=".8" cy=".28" r=".55"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1280" height="640" fill="url(#g)"/><rect width="1280" height="640" fill="url(#r)"/>
+<circle cx="1030" cy="200" r="150" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="3"/>
+<circle cx="1030" cy="200" r="105" fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".6" stroke-width="2"/>
+<ellipse cx="1030" cy="200" rx="230" ry="62" fill="none" stroke="#fbbf24" stroke-width="8" transform="rotate(-18 1030 200)"/>
+<text x="1030" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="110" font-weight="900" fill="#ffffff">?</text>
+<circle cx="180" cy="110" r="5" fill="#fff"/><circle cx="420" cy="80" r="4" fill="#fff"/><circle cx="700" cy="130" r="6" fill="#fff"/><circle cx="240" cy="510" r="5" fill="#fff"/><circle cx="620" cy="545" r="4" fill="#fff"/>
+<text x="84" y="318" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="900" fill="#000000" fill-opacity=".35">PioneerDesk</text>
+<text x="78" y="310" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="900" fill="#ffffff">PioneerDesk</text>
+<text x="80" y="382" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#fef3c7">Pi answers grounded in official docs</text>
+<text x="80" y="436" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#ffffff" fill-opacity=".92">Ask in your language. Check a scam message.</text>
+</svg>
